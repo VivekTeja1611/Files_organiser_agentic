@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>File Organizer Agent</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <h2>Personal File Organizer</h2>
+        <input type="text" id="folder_path" placeholder="Enter folder path">
+        <button id="organizeBtn">Organize</button>
+        <div id="result"></div>
+    </div>
+
+    <script>
+        const btn = document.getElementById("organizeBtn");
+        const resultDiv = document.getElementById("result");
+
+        btn.onclick = async () => {
+            const folderPath = document.getElementById("folder_path").value;
+            const res = await fetch("/organize", {
+                method: "POST",
+                body: new URLSearchParams({folder_path: folderPath})
+            });
+            const data = await res.json();
+            resultDiv.innerHTML = `<pre>${data.response}\n${JSON.stringify(data.files_sorted, null, 2)}</pre>`;
+        }
+    </script>
+</body>
+</html>
